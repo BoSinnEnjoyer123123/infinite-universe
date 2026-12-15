@@ -1,0 +1,63 @@
+.world.neptune {
+  background:linear-gradient(120deg,transparent 45%,#01102780 78%,#040c20),url(assets/neptune.jpg) center/119% auto;
+  box-shadow:0 0 42px #6899ff66,inset -8px -6px 22px #051942;
+}
+.world.star {
+  background:radial-gradient(circle at 42% 42%,#fff5b233 22%,#dc2f1211 53%,#aa2c1a8a 80%),url(assets/solar-journey.webp) 9% 46% / 298% auto;
+  filter:hue-rotate(-19deg);
+  box-shadow:0 0 8px #ffba68,0 0 32px #ff792b,0 0 105px #ff561b99;
+}
+.readout{min-height:385px}
+.chapters{position:fixed;right:16px;top:15px;z-index:10;font-size:15px}
+.chapters summary,.chapters nav{background:#0b1223f5;border:1px solid #415473;box-shadow:0 6px 26px #0004}
+.chapters summary{cursor:pointer;list-style:none;border-radius:26px;width:fit-content;margin-left:auto;padding:10px 17px;color:#d4e4ff}
+.chapters summary::-webkit-details-marker{display:none}
+.chapters b{font-weight:500;margin-left:6px}
+.chapters nav{margin-top:8px;max-height:calc(100dvh - 94px);overflow:auto;border-radius:17px;padding:8px;overscroll-behavior:contain}
+.chapters a{display:block;text-decoration:none;padding:8px 18px 8px 12px;border-radius:10px}
+.chapters a:before{content:attr(data-number);font-size:12px;color:#94afd6;margin-right:15px}
+.chapters a:hover,.chapters a[aria-current]{background:#263858;color:white}
+.self-test{padding:clamp(42px,6vw,86px) 0;border-top:1px solid var(--line);text-align:center}
+.self-test h2{font:400 clamp(38px,5vw,68px)/1.07 var(--serif);letter-spacing:-.04em;margin:.24em auto .6em}
+.quiz{max-width:740px;text-align:left;margin:auto;padding:clamp(20px,4vw,48px);background:radial-gradient(ellipse at 90% 0%,#1d2949,transparent 70%),#0e1526;border:1px solid #2a3955;border-radius:22px}
+.quiz-top,.steps{display:flex;align-items:center;justify-content:space-between;color:#bbd4ff;font-size:14px;gap:6px}
+.steps i{width:clamp(12px,3vw,32px);height:4px;background:#445674;border-radius:5px}
+.steps .now{background:white}
+.steps .right{background:#8adbc9}
+.steps .wrong{background:#efac87}
+#prompt{margin:22px 0;font:400 clamp(24px,3vw,34px)/1.2 var(--serif);text-wrap:balance;outline:none}
+#options button{width:100%;margin-top:9px;padding:14px 18px;justify-content:start;text-align:left;border-radius:13px;font-size:16px;line-height:1.45}
+#options button:disabled{opacity:1;background:#121d33;color:#b1bfdb}
+#options button.right{background:#163738;color:#afffe5;border-color:#72c7ac}
+#options button.wrong{background:#40252a;color:#ffccb8;border-color:#c28268}
+#reason:not(:empty){margin:20px auto;color:#d0def5}
+#next{background:#cee1ff;color:#131d32}
+.finale{min-height:92svh;padding-block:70px}
+.echo span{display:block;color:#bbcbed;font-size:clamp(16px,1.65vw,22px);margin-bottom:7px}
+.finale h2{margin-top:24px;font-size:clamp(46px,6.6vw,100px)}
+.finale__answer{margin-top:18px}
+.return{display:inline-block;margin-top:30px;color:#c5dafa}
+@media(prefers-reduced-motion:no-preference){
+ .arrived .finale__art{animation:galaxies 4.2s ease-out both}
+ .arrived .echo span,.arrived .finale__copy>:not(.echo){animation:enter .86s ease-out both}
+ .arrived .echo span:nth-child(2){animation-delay:.65s}
+ .arrived .echo span:nth-child(3){animation-delay:1.3s}
+ .arrived .finale__copy h2{animation-delay:2.1s}
+ .arrived .finale__copy .finale__answer{animation-delay:2.85s}
+ .arrived .finale__copy .finale__summary,.arrived .finale__copy .return{animation-delay:3.25s}
+}
+@keyframes galaxies{from{opacity:.04;transform:scale(1.09)}to{opacity:1;transform:none}}
+@media(max-width:850px){
+ .chapters{top:9px;right:9px}
+ .chapters summary{width:44px;height:44px;padding:9px;text-align:center}
+ .chapters b{display:none}
+ .hero{padding-top:64px}
+ .readout{min-height:240px}
+ .finale__art img{object-position:center 0}
+ .finale__art::after{background:linear-gradient(var(--background),#090d1933 13%,var(--background) 34%)}
+ .finale{padding-top:44vw}
+}
+@media(max-width:380px){
+ .readout{min-height:280px}
+ .quiz-top{font-size:13px}
+}

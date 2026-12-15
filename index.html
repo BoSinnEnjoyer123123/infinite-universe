@@ -13,12 +13,14 @@
     <link rel="stylesheet" href="./assets/addition-diagrams.css">
     <link rel="stylesheet" href="./assets/addition-photos.css?v=41e48a1">
     <link rel="stylesheet" href="./journey.css">
+    <link rel="stylesheet" href="./presentation.css">
+    <script src="./presentation.js" defer></script>
     <script src="./journey.js" defer></script>
     <script src="./script.js" defer></script>
   </head>
   <body>
     <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <section id="hero" class="hero" aria-labelledby="hero-title">
         <div class="hero__art" aria-hidden="true">
           <img src="./assets/twin-galaxies.webp" width="1536" height="1024" alt="" fetchpriority="high">
           <span class="hero__veil hero__veil--left"></span>
@@ -56,7 +58,7 @@
             </div>
           </div>
         </div>
-        <p class="note">От Луны свет идёт до нас чуть больше секунды, от Андромеды — около 2,5 миллиона лет. <span hidden>Перемещайте ползунок или выберите объект. Шкала логарифмическая, размеры тел условны.</span></p>
+        <p class="note">От Луны свет идёт до нас чуть больше секунды, от Андромеды — около 2,5 миллиона лет. <span hidden>Выберите объект или двигайте ползунок. На логарифмической шкале одинаковые шаги увеличивают расстояние в одно и то же число раз. Размеры тел условны.</span></p>
       </section>
 
       <section class="addition-chapter" aria-labelledby="relativity-title">
@@ -173,7 +175,7 @@
             <h2 id="horizon-title">Где заканчивается видимое</h2>
             <p>Представьте два источника света. От одного сигнал только что дошёл до Земли. Другой так далёк, что свет из его области пока не успел сюда добраться. У нас есть сведения только о первой области.</p>
             <p>Область, откуда свет успел бы до нас дойти, называют наблюдаемой Вселенной. Круг показывает её границу. Размер всего космоса пока неизвестен.</p>
-            <p class="chapter__question">Что, если областей за ним бесконечно много? Тогда появляется вопрос о повторениях.</p>
+            <p class="chapter__question">Что, если за этой границей бесконечно много областей? Тогда появляется вопрос о повторениях.</p>
           </div>
           <figure class="figure">
             <div class="figure__art" data-scene role="img" aria-label="Круг обозначает предел наблюдений с Земли. Звёзды видны по обе стороны круга.">
@@ -508,14 +510,31 @@
         </div>
       </section>
 
+      <section class="wrap self-test" aria-labelledby="test-title" hidden>
+        <p class="hero__context">Проверка знаний</p>
+        <h2 id="test-title">Что запомнилось?</h2>
+        <div class="quiz">
+          <div class="quiz-top"><span id="counter"></span><span class="steps" aria-hidden="true"></span></div>
+          <h3 id="prompt" tabindex="-1"></h3>
+          <div id="options"></div>
+          <p id="reason" role="status"></p>
+          <button id="next" hidden>Дальше →</button>
+        </div>
+      </section>
+
       <section class="finale" aria-labelledby="finale-title">
-        <div class="finale__art" data-scene aria-hidden="true">
+        <div class="finale__art" aria-hidden="true">
           <img src="./assets/twin-galaxies.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
         </div>
         <div class="finale__copy wrap">
-          <h2 id="finale-title">Так существует ли двойник?</h2>
-          <p class="finale__answer">В некоторых моделях космические двойники возможны. Действительно ли Вселенная бесконечна и выполняются ли нужные условия, пока неизвестно.</p>
-          <p class="finale__summary">Мы видим свет, который успел добраться до нас. Иногда повтор неизбежен, как в четырёх ячейках. А вот чтобы предсказать повтор именно вас, нужны дополнительные сведения о том, как устроен космос. Это и есть открытый вопрос проекта.</p>
+          <p class="echo"><span>Возможно, где-то есть ещё одна Земля.</span>
+            <span>Ещё один город.</span>
+            <span>Кто-то читает ту же фразу.</span></p>
+          <h2 id="finale-title">Ещё один вы?</h2>
+          <p class="finale__answer">Одной бесконечности для этого недостаточно.</p>
+          <p class="finale__summary">Помните ряд 2, 1, 1, 1, …? Он бесконечен, а двойка встречается лишь однажды. Чтобы предсказать появление вашего двойника, нужно знать, какие состояния материи возможны и как они распределены в космосе.</p>
+          <p class="finale__summary">В некоторых моделях двойники возможны. Бесконечна ли наша Вселенная и выполняются ли в ней эти условия, пока неизвестно.</p>
+          <a class="return" href="#hero">↑ К началу</a>
         </div>
       </section>
     </main>
@@ -524,6 +543,8 @@
       <div class="sources__inner wrap">
         <h2 id="sources-title">Источники</h2>
         <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg">Нептун. NASA / JPL, «Вояджер-2», 1989.</a></li>
+          <li><a href="https://science.nasa.gov/neptune/facts/">NASA. Расстояния в Солнечной системе и орбита Нептуна.</a></li>
           <li><a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">Луна. Gregory H. Revera</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. На сайте добавлено затемнение.</li>
           <li><a href="https://arxiv.org/abs/astro-ph/0302131">Макс Тегмарк. <cite lang="en">Parallel Universes</cite>, 2003.</a></li>
           <li><a href="https://arxiv.org/abs/astro-ph/0310808">Тамара Дэвис и Чарльз Лайнуивер. <cite lang="en">Expanding Confusion</cite>, 2004.</a></li>

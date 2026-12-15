@@ -7,8 +7,8 @@
   const stops = [
     ["Луна", 1.282, "moon", "Когда вы смотрите на Луну, вы видите её такой, какой она была чуть больше секунды назад."],
     ["Солнце", 499, "sun", "Солнечный свет, который падает на вашу парту сейчас, покинул Солнце больше восьми минут назад."],
-    ["Нептун", 15000, "neptune", "Ответ на радиосообщение с Земли пришлось бы ждать больше восьми часов даже без задержки на самом Нептуне."],
-    ["Проксима Центавра", 4.246 * year, "star", "Если вы сейчас в десятом классе, свет ближайшей к Солнцу звезды отправился к вам примерно в шестом."],
+    ["Нептун", 15000, "neptune", "В зависимости от положения планет свет идёт до Земли от 4 до 4,3 часа. На фото «Вояджера-2» видны белые облака."],
+    ["Проксима Центавра", 4.246 * year, "star", "Это ближайшая к Солнцу звезда. Сегодня мы видим её такой, какой она была больше четырёх лет назад. Художественная иллюстрация."],
     ["Андромеда", 2500000 * year, "galaxy", "Когда этот свет отправился к нам из соседней галактики, людей современного вида ещё не существовало."]
   ];
   const scale = find("#scale");
@@ -29,23 +29,30 @@
     find(".markers").append(button);
     return button;
   });
-  function draw(value) {
+  function draw(value, speed = 0) {
     if (!ctx) return;
     const w = canvas.width, h = canvas.height;
     const x = w * (innerWidth <= 850 ? .5 : .74);
     const y = h * (innerWidth <= 850 ? .5 : .36);
     ctx.clearRect(0,0,w,h);
+    const depth = Math.hypot(w,h);
+    ctx.lineCap = "round";
     for (const [angle, start, size] of stars) {
-      const t = (start + value/285) % 1;
-      const r = t*t*Math.hypot(w,h);
-      ctx.fillStyle = 'rgba(190,216,255,' + Math.min(.85,t*size*2) + ')';
+      const t = (start + value/410) % 1;
+      const r = t*t*depth;
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      const alpha = Math.min(.95,t*size*2) * (1 - t**12);
+      const tail = r * speed * (.06 + size*.14);
+      ctx.strokeStyle = "rgba(187,218,255," + alpha + ")";
+      ctx.lineWidth = .55 + size*t*2.7;
       ctx.beginPath();
-      ctx.arc(x+Math.cos(angle)*r,y+Math.sin(angle)*r,.35+size*t*2,0,Math.PI*2);
-      ctx.fill();
+      ctx.moveTo(x + dx*r, y + dy*r);
+      ctx.lineTo(x + dx*(r+tail+.25), y + dy*(r+tail+.25));
+      ctx.stroke();
     }
   }
   const format = new Intl.NumberFormat("ru", {maximumSignificantDigits:3});
-  function render(value) {
+  function render(value, speed = 0) {
     position = value;
     scale.value = value;
     const index = ticks.indexOf(value);
@@ -54,7 +61,7 @@
     const time = index < 0 && sec >= year ? format.format(sec/year)+" г." : index === 1 ? "8 мин 19 с" : index === 3 ? "4,25 года" : index === 4 ? "2,5 млн лет" : format.format(sec/unit)+" "+suffix;
     find(".duration").textContent = "≈ "+time;
     const km = sec*299792.458;
-    const [div, name] = km>=1e15 ? [1e15,"· 10¹⁵ км"] : km>=1e12 ? [1e12,"трлн км"] : km>=1e9 ? [1e9,"млрд км"] : km>=1e6 ? [1e6,"млн км"] : [1,"км"];
+    const [div, name] = km>=1e18 ? [1e18,"· 10¹⁸ км"] : km>=1e15 ? [1e15,"· 10¹⁵ км"] : km>=1e12 ? [1e12,"трлн км"] : km>=1e9 ? [1e9,"млрд км"] : km>=1e6 ? [1e6,"млн км"] : [1,"км"];
     find(".distance").textContent = "≈ "+format.format(km/div)+" "+name;
     if (index !== current) {
       current = index;
@@ -70,11 +77,12 @@
     scale.setAttribute("aria-valuetext",find(".target").textContent+" "+time);
     find("#back").disabled = value===0;
     find("#forward").disabled = value===1000;
-    draw(value);
+    draw(value, speed);
   }
   function stop() {
     cancelAnimationFrame(frame);
     frame = null;
+    draw(position);
     fly.textContent = "Пролететь весь путь";
   }
   function move(to, tour=false) {
@@ -82,14 +90,14 @@
     if (motion.matches || position===to) return render(to);
     const from = position;
     const start = performance.now();
-    const duration = tour ? 1600 : 850;
+    const duration = tour ? 1850 : 1100;
     fly.textContent = "Остановить";
     function step(now) {
       const t = Math.min(1,Math.max(0,(now-start)/duration));
-      render(Math.round(from+(to-from)*t*t*(3-2*t)));
+      render(Math.round(from+(to-from)*t*t*(3-2*t)), Math.sin(Math.PI*t));
       if (t<1) frame = requestAnimationFrame(step);
       else if (tour && to<1000) {
-        const wait = now+2900;
+        const wait = now+4400;
         function pause(n) {
           if (n>=wait) move(ticks[ticks.indexOf(to)+1],true);
           else frame=requestAnimationFrame(pause);
