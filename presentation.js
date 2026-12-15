@@ -28,7 +28,10 @@
     list.append(link);
     return {link,target};
   });
-  document.body.append(menu);
+  document.body.prepend(menu);
+  menu.addEventListener("focusout", event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
   document.addEventListener("pointerdown", e => {
     if (!menu.contains(e.target)) menu.open = false;
   });
@@ -96,11 +99,20 @@
           next.hidden=false;
           next.onclick=()=>show(true);
           next.focus({preventScroll:true});
+          if (next.getBoundingClientRect().bottom > innerHeight - 12) {
+            next.scrollIntoView({block:"end", behavior:"instant"});
+          }
         };
         options.append(choice);
       });
     }
-    if(focus) prompt.focus();
+    if (focus) {
+      prompt.focus({preventScroll:true});
+      const box = prompt.closest(".quiz").getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) {
+        prompt.closest(".quiz").scrollIntoView({block:"start",behavior:"instant"});
+      }
+    }
   }
   show(false);
   document.querySelector(".self-test").hidden=false;

@@ -38,6 +38,7 @@ button:disabled{opacity:.42;cursor:default}
 .markers button:last-child{transform:translateX(-85%)}
 .markers button:hover,.markers button[aria-pressed=true]{color:white;text-shadow:0 0 12px #9dcaff}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:#accfff;cursor:pointer}
+.actions #fly{min-width:165px}
 .actions,.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .actions button:not(#fly){padding:0;font-size:21px}
 .note{font-size:14px;color:var(--caption);margin-top:16px}
@@ -47,14 +48,16 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:#accfff;cursor:po
 @media(max-width:850px){
  .readout{width:100%;padding:0 6%;min-height:205px;text-align:center}
  .story{margin:12px auto;font-size:15px}
- .sky{position:relative;height:210px}
- .world{top:50%;left:50%;width:145px}
+ .sky{position:relative;height:clamp(146px,24svh,210px)}
+ .world{top:50%;left:50%;width:clamp(106px,17svh,145px)}
  .world.star{width:95px}
- .world.galaxy{width:300px}
+ .world.galaxy{width:min(300px,100%,35svh)}
  .markers{display:flex;flex-wrap:wrap;height:auto;justify-content:center;gap:0 12px}
  .markers button,.markers button:last-child{position:static;transform:none;min-height:34px;font-size:13px}
- .actions{gap:6px}
- #fly{padding:0 10px;font-size:14px}
+ .actions{gap:6px;flex-wrap:nowrap}
+ .actions button{flex-shrink:0}
+ .controls{margin-inline:4%}
+ .actions #fly{padding:0 9px;font-size:14px;min-width:126px}
 }
 @media(max-width:46rem){
  .hero{padding-top:2.4rem}
@@ -70,5 +73,5 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:#accfff;cursor:po
 .choices .diagram-pattern-tile{width:62px;pointer-events:none}
 .diagram-pattern-tile.match{border-color:#95ffdf;box-shadow:0 0 15px #82ffcf55}
 .experiment{margin-top:22px;padding:20px;background:#101626;border-radius:14px}
-.experiment strong,.experiment output{color:#a7eadf;margin-left:6px}
+.experiment strong,.experiment output{white-space:nowrap;color:#a7eadf;margin-left:6px}
 .experiment button,.figure button,.addition-photo--rings+button{margin-top:14px}

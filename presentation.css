@@ -52,12 +52,39 @@
  .chapters summary{width:44px;height:44px;padding:9px;text-align:center}
  .chapters b{display:none}
  .hero{padding-top:64px}
- .readout{min-height:240px}
+ .readout{min-height:222px}
  .finale__art img{object-position:center 0}
  .finale__art::after{background:linear-gradient(var(--background),#090d1933 13%,var(--background) 34%)}
  .finale{padding-top:44vw}
 }
 @media(max-width:380px){
- .readout{min-height:280px}
+ .readout{min-height:242px}
  .quiz-top{font-size:13px}
+}
+
+
+:where(button, a, input, summary):focus-visible {
+  outline: 3px solid #99deff;
+  outline-offset: 3px;
+}
+:where(main section, footer)[tabindex="-1"]:focus {outline: none}
+.quiz, button, input, a {scroll-margin-block: 62px 18px}
+#options button:focus-visible {outline-offset: 1px}
+.chapters a {scroll-margin: 4px}
+.chapters a:focus-visible {outline-offset: -2px}
+@media (max-width: 380px) {
+  .target {font-size: 16px; text-wrap: balance}
+  .story {margin-top: 8px; line-height: 1.45}
+  .readout {padding-inline: 4%}
+  .controls {margin-bottom: 15px}
+  .duration {font-size: 32px}
+  .actions {margin-top: 6px}
+}
+@media (min-width: 540px) and (max-width: 850px) and (max-height: 520px) {
+  .sky {position:absolute;height:60%;left:58%;width:42%}
+  .readout {width:59%;min-height:215px;text-align:left;padding:16px 0 0 4%}
+  .duration {font-size:29px}
+  .story {font-size:14px;line-height:1.35;margin:6px 0}
+  .controls {margin-bottom:12px}
+  .actions {margin-top:0}
 }

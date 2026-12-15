@@ -8,7 +8,7 @@
     ["Луна", 1.282, "moon", "Когда вы смотрите на Луну, вы видите её такой, какой она была чуть больше секунды назад."],
     ["Солнце", 499, "sun", "Солнечный свет, который падает на вашу парту сейчас, покинул Солнце больше восьми минут назад."],
     ["Нептун", 15000, "neptune", "В зависимости от положения планет свет идёт до Земли от 4 до 4,3 часа. На фото «Вояджера-2» видны белые облака."],
-    ["Проксима Центавра", 4.246 * year, "star", "Это ближайшая к Солнцу звезда. Сегодня мы видим её такой, какой она была больше четырёх лет назад. Художественная иллюстрация."],
+    ["Проксима Центавра", 4.246 * year, "star", "Свет ближайшей к Солнцу звезды шёл к нам больше четырёх лет. Художественная иллюстрация."],
     ["Андромеда", 2500000 * year, "galaxy", "Когда этот свет отправился к нам из соседней галактики, людей современного вида ещё не существовало."]
   ];
   const scale = find("#scale");
@@ -83,7 +83,7 @@
     cancelAnimationFrame(frame);
     frame = null;
     draw(position);
-    fly.textContent = "Пролететь весь путь";
+    fly.textContent = "Начать полёт";
   }
   function move(to, tour=false) {
     stop();
@@ -125,7 +125,8 @@
     draw(position);
   }
   resize();
-  window.addEventListener("resize",resize);
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize",resize);
   render(0);
 
   const quiz = find(".addition-row--reveal");
@@ -156,6 +157,7 @@
   }
   scrollProgress();
   window.addEventListener("scroll",scrollProgress,{passive:true});
+  if ("ResizeObserver" in window) new ResizeObserver(scrollProgress).observe(document.body);
 })();
 
 (() => {
@@ -175,6 +177,7 @@
   let picks = [];
   function restart(){
     picks = [];
+    explanation.lastElementChild.hidden = true;
     options.hidden = false;
     reset.hidden = true;
     slots.replaceChildren();
@@ -202,6 +205,10 @@
         options.hidden=true;
         reset.hidden=false;
         explanation.lastElementChild.hidden=false;
+        reset.focus({preventScroll:true});
+        if (reset.getBoundingClientRect().bottom > innerHeight) {
+          status.scrollIntoView({block:"center",behavior:"instant"});
+        }
       }else{
         status.textContent=picks.length===3?"Осталась одна ячейка. Какой узор ещё не использован?":"Разных узоров в ряду — "+picks.length+". Выберите следующий.";
       }
@@ -210,7 +217,10 @@
   });
   const reset=document.createElement("button");
   reset.textContent="Ещё раз";
-  reset.onclick=restart;
+  reset.onclick=()=>{
+    restart();
+    options.firstElementChild.focus();
+  };
   art.hidden=true;
   figure.querySelector("figcaption").hidden=true;
   explanation.querySelectorAll("p:not(:first-of-type)").forEach(p=>p.hidden=true);
@@ -242,6 +252,8 @@
   show.onclick=()=>{
     clues.forEach(el=>el.hidden=false);
     show.hidden=true;
+    rings.tabIndex=-1;
+    rings.focus({preventScroll:true});
   };
   rings.after(show);
 })();
