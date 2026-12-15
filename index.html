@@ -12,12 +12,14 @@
     <link rel="stylesheet" href="./assets/addition-layout.css">
     <link rel="stylesheet" href="./assets/addition-diagrams.css">
     <link rel="stylesheet" href="./assets/addition-photos.css?v=41e48a1">
+    <link rel="stylesheet" href="./journey.css">
+    <script src="./journey.js" defer></script>
     <script src="./script.js" defer></script>
   </head>
   <body>
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__art" data-scene aria-hidden="true">
+        <div class="hero__art" aria-hidden="true">
           <img src="./assets/twin-galaxies.webp" width="1536" height="1024" alt="" fetchpriority="high">
           <span class="hero__veil hero__veil--left"></span>
           <span class="hero__veil hero__veil--right"></span>
@@ -25,9 +27,36 @@
         <div class="hero__copy wrap">
           <p class="hero__context">Учебный проект по космологии</p>
           <h1 id="hero-title">Бесконечная<br>Вселенная</h1>
-          <p class="hero__question">Представьте, что в далёкой галактике кто-то читает ту же фразу. У этого человека ваше лицо, а на столе лежит такая же тетрадь, открытая на той же странице. Если Вселенная бесконечна, достаточно ли этого, чтобы где-то появился такой двойник?</p>
-          <p class="hero__lead-in">Начнём с того, что мы можем проверить сами. Что показывает нам свет, который приходит из космоса?</p>
+          <p class="hero__question">Представьте, что в далёкой галактике кто-то с вашим лицом читает эту же фразу. Если Вселенная бесконечна, обязательно ли у вас есть двойник?</p>
+          <a class="start" href="#journey">Начать путешествие <span aria-hidden="true">↓</span></a>
         </div>
+      </section>
+
+      <section id="journey" class="wrap" aria-labelledby="journey-title">
+        <p class="hero__context">Интерактивная шкала</p>
+        <h2 id="journey-title">Как далеко мы видим в прошлое?</h2>
+        <div class="voyage" hidden>
+          <div class="sky" aria-hidden="true">
+            <canvas></canvas>
+            <div class="world"></div>
+          </div>
+          <div class="readout">
+            <p class="target"></p>
+            <p class="duration"></p>
+            <p class="distance"></p>
+            <p class="story"></p>
+          </div>
+          <div class="controls">
+            <div class="markers"></div>
+            <input id="scale" type="range" min="0" max="1000" value="0" aria-label="Расстояние от Земли">
+            <div class="actions">
+              <button id="back" aria-label="Ближе к Земле">←</button>
+              <button id="fly">Пролететь весь путь</button>
+              <button id="forward" aria-label="Дальше от Земли">→</button>
+            </div>
+          </div>
+        </div>
+        <p class="note">От Луны свет идёт до нас чуть больше секунды, от Андромеды — около 2,5 миллиона лет. <span hidden>Перемещайте ползунок или выберите объект. Шкала логарифмическая, размеры тел условны.</span></p>
       </section>
 
       <section class="addition-chapter" aria-labelledby="relativity-title">
@@ -67,13 +96,13 @@
             <article class="addition-row addition-row--reveal">
               <div class="addition-row__intro">
                 <h3>Крест Эйнштейна</h3>
-                <p>Посмотрите на четыре яркие точки вокруг центра снимка. Сколько далёких объектов мы видим?</p>
+                <p>Посмотрите на четыре яркие точки вокруг центра снимка. Сколько далёких источников дали эти четыре изображения?</p>
               </div>
               <figure class="addition-figure">
-                <div class="addition-photo addition-photo--cross" data-scene>
+                <div class="addition-photo addition-photo--cross">
                   <picture>
                     <source media="(max-width: 46rem)" srcset="./assets/einstein-cross-mobile.webp" width="640" height="593">
-                    <img src="./assets/einstein-cross-wide.webp" width="1200" height="1112" alt="Четыре ярких изображения одного далёкого квазара вокруг галактики на переднем плане." loading="lazy" decoding="async">
+                    <img src="./assets/einstein-cross-wide.webp" width="1200" height="1112" alt="Четыре яркие точки вокруг центрального пятна." loading="lazy" decoding="async">
                   </picture>
                   <span class="addition-photo__mark" style="--x:47.69%; --y:37.97%; --order:0" aria-hidden="true"></span>
                   <span class="addition-photo__mark" style="--x:58.08%; --y:46.76%; --order:1" aria-hidden="true"></span>
@@ -495,14 +524,15 @@
       <div class="sources__inner wrap">
         <h2 id="sources-title">Источники</h2>
         <ul>
-          <li>Макс Тегмарк. <cite lang="en">Parallel Universes</cite>, 2003.</li>
-          <li>Тамара Дэвис и Чарльз Лайнуивер. <cite lang="en">Expanding Confusion</cite>, 2004.</li>
-          <li>Хью Эверетт. <cite lang="en">“Relative State” Formulation of Quantum Mechanics</cite>, 1957.</li>
-          <li>NASA. Как свет позволяет наблюдать прошлое Вселенной.</li>
-          <li>NASA и ESA. Мозаика Андромеды, космический телескоп «Хаббл».</li>
-          <li>NASA, ESA, STScI. Снимок «Креста Эйнштейна» G2237+0305.</li>
-          <li>Энн Клири и соавторы. Эксперимент о дежавю и расположении объектов, 2012.</li>
-          <li>Андреа Де Симоне и соавторы. Исследование космологической модели и больцмановских мозгов, 2010.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">Луна. Gregory H. Revera</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. На сайте добавлено затемнение.</li>
+          <li><a href="https://arxiv.org/abs/astro-ph/0302131">Макс Тегмарк. <cite lang="en">Parallel Universes</cite>, 2003.</a></li>
+          <li><a href="https://arxiv.org/abs/astro-ph/0310808">Тамара Дэвис и Чарльз Лайнуивер. <cite lang="en">Expanding Confusion</cite>, 2004.</a></li>
+          <li><a href="https://doi.org/10.1103/RevModPhys.29.454">Хью Эверетт. <cite lang="en">“Relative State” Formulation of Quantum Mechanics</cite>, 1957.</a></li>
+          <li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/">NASA. Как свет позволяет наблюдать прошлое Вселенной.</a></li>
+          <li><a href="https://science.nasa.gov/asset/hubble/hubble-m31-phatphast-mosaic/">NASA и ESA. Мозаика Андромеды, космический телескоп «Хаббл».</a></li>
+          <li><a href="https://science.nasa.gov/asset/hubble/the-gravitational-lens-g2237-0305/">NASA, ESA, STScI. Снимок «Креста Эйнштейна» G2237+0305.</a></li>
+          <li><a href="https://doi.org/10.1016/j.concog.2011.12.010">Энн Клири и соавторы. Эксперимент о дежавю и расположении объектов, 2012.</a></li>
+          <li><a href="https://doi.org/10.1103/PhysRevD.82.063520">Андреа Де Симоне и соавторы. Исследование космологической модели и больцмановских мозгов, 2010.</a></li>
         </ul>
       </div>
     </footer>

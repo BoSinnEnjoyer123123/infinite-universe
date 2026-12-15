@@ -1,12 +1,13 @@
 "use strict";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const visibleFraction = 0.6;
-const holdTime = 400;
+const visibleFraction = 0.3;
+const holdTime = 80;
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const scenes = document.querySelectorAll("[data-scene]");
   const pending = new Map();
+  scenes.forEach(scene => { if (scene.offsetHeight < innerHeight) scene.classList.add("waiting"); });
 
   function visibleArea(scene) {
     const rect = scene.getBoundingClientRect();
@@ -33,6 +34,7 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
       pending.set(scene, window.setTimeout(() => {
         pending.delete(scene);
         if (!document.hidden && visibleArea(scene) >= visibleFraction) {
+          scene.classList.remove("waiting");
           scene.classList.add("scene-active");
           observer.unobserve(scene);
         }

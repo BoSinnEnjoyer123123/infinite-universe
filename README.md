@@ -19,7 +19,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - Заголовки, абзацы, подписи и источники находятся в `index.html`.
 - Цвета, отступы и правила адаптации находятся в `styles.css`.
 - Обложка, иллюстрации и стили схем находятся в `assets/`. Для мозаики Андромеды и «Креста Эйнштейна» предусмотрены разные варианты для небольших и широких экранов. Новые файлы подключайте относительными путями вида `./assets/image.webp`.
-- CSS задаёт движение рисунков. Скрипт `script.js` запускает сцену один раз, когда в кадре видно не менее 60% её площади в течение 400 мс. При уменьшенном движении и отключённом JavaScript виден статичный кадр.
+- CSS задаёт движение рисунков. Скрипт `script.js` запускает сцену один раз, когда в кадре видно не менее 30% её площади в течение 80 мс. При уменьшенном движении и отключённом JavaScript виден статичный кадр.
 
 После правок запустите локальную версию. Проверьте страницу на телефоне и широком экране, затем проверьте статичные кадры с системной настройкой уменьшения движения.
 
@@ -69,3 +69,9 @@ python -m http.server 8000 --bind 127.0.0.1
 ### Андромеда
 
 > Create a landscape 3:2 cinematic astronomical illustration of the Andromeda galaxy, a luminous single inclined spiral seen from a distance, for a polished educational website. Place the brightest galactic nucleus at the center (50%, 52%). The elongated oval disk tilts diagonally from lower left to upper right by about 17 degrees, with the overall appearance of a realistic highly inclined grand-design spiral and most of its disk inside the frame. Its gold-white central bulge transitions into delicate rich violet-blue star fields and dark brown dust lanes crossing the near side of the disk; fine authentic cosmic structure, restrained bright clusters, deep navy almost-black background. Show a convincing sense of depth and a dramatic glow with soft light falloff, as an artistic approximation of a telescope view of M31, not a chart. Keep the nearest edges mostly dark, with galaxy filling the central 80% width. One galaxy only, no foreground planets, no text, borders, watermarks, giant diffuse pink clouds, artificial flares or neon effects.
+
+## Интерактивное путешествие
+
+Файлы journey.js и journey.css управляют шкалой расстояний и экспериментами. Шкала показывает время пути света при скорости 299 792,458 км/с. Расстояния примерные, год равен 365,25 суток. Размеры объектов условны. При уменьшенном движении остаются ручной выбор и ползунок. Без JavaScript доступны исходные объяснения и схемы.
+
+[Фотография Луны](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg) — Gregory H. Revera, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Файл moon.jpg взят в разрешении 960 пикселей. Отображается с кадрированием и затемнением CSS под той же лицензией.
